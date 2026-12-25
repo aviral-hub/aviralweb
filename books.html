@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviral Pathak — Author, Books, Blogs & Insights</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090d16',
+            pitch: '#05070c',
+            surface: '#0f172a',
+            limeaccent: '#C5FF00',
+            cyanaccent: '#38bdf8',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+    .glass-card:hover {
+      border-color: rgba(197, 255, 0, 0.35);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-slate-100 antialiased selection:bg-limeaccent selection:text-black">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-limeaccent text-xs font-black text-black">
+          AP
+        </div>
+        <span class="text-sm font-bold tracking-tight text-white">Aviral Pathak</span>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-xs font-medium text-slate-300 md:flex">
+        <a href="#books" class="hover:text-limeaccent transition">Books</a>
+        <a href="#mini-content" class="hover:text-limeaccent transition">Mini-Content</a>
+        <a href="#blogs" class="hover:text-limeaccent transition">Blogs</a>
+        <a href="#about" class="hover:text-limeaccent transition">About</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openBlogModal()"
+                class="rounded-lg border border-cyanaccent/40 bg-cyanaccent/10 px-3 py-1.5 text-xs font-semibold text-cyanaccent hover:bg-cyanaccent/20 transition">
+          + Publish Blog
+        </button>
+        <a href="https://www.instagram.com/aviral_pathak_" target="_blank" rel="noopener"
+           class="rounded-lg bg-limeaccent px-3 py-1.5 text-xs font-bold text-black hover:brightness-110 transition">
+          @aviral_pathak_
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-slate-800/70">
+    <div class="pointer-events-none absolute -top-24 left-1/2 h-72 w-[600px] -translate-x-1/2 rounded-full bg-limeaccent/10 blur-3xl"></div>
+    <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-12 md:py-24">
+      <div class="md:col-span-8">
+        <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-limeaccent/30 bg-limeaccent/10 px-3 py-1 text-[11px] font-semibold text-limeaccent">
+          Author · Entrepreneur · Public Speaker · Podcaster
+        </div>
+        <h1 class="text-4xl font-black tracking-tight text-white sm:text-5xl md:text-6xl">
+          Practical ideas for <span class="text-limeaccent">focus</span>, <span class="text-cyanaccent">confidence</span>, and real-world execution.
+        </h1>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300">
+          I'm <strong class="text-white">Aviral Pathak</strong> — author of three non-fiction books on student life skills, attention, and speaking with confidence. Here you can explore all my books, read quick mini-lessons pulled directly from the chapters, and browse my latest essays.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#books" class="rounded-xl bg-limeaccent px-5 py-3 text-sm font-bold text-black hover:brightness-110 transition">
+            Explore All 3 Books
+          </a>
+          <a href="#blogs" class="rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:border-cyanaccent hover:text-cyanaccent transition">
+            Read Latest Blogs
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center md:col-span-4">
+        <div class="relative">
+          <div class="absolute -inset-1 rounded-full bg-gradient-to-tr from-limeaccent to-cyanaccent opacity-50 blur"></div>
+          <img src="Avatar.jpg"
+               onerror="this.style.display='none'; document.getElementById('heroAvatarFallback').style.display='flex';"
+               alt="Aviral Pathak"
+               class="relative h-48 w-48 rounded-full object-cover ring-2 ring-white/20 sm:h-56 sm:w-56" />
+          <div id="heroAvatarFallback" class="relative hidden h-48 w-48 items-center justify-center rounded-full bg-slate-900 text-5xl font-black text-limeaccent ring-2 ring-white/20 sm:h-56 sm:w-56">
+            AP
+          </div>
+        </div>
+        <div class="mt-5 flex items-center gap-3 text-xs text-slate-400">
+          <a href="https://www.linkedin.com/in/aviral-pathak-973820212" target="_blank" rel="noopener" class="hover:text-cyanaccent transition">LinkedIn</a>
+          <span>•</span>
+          <a href="https://twitter.com/AVIRALPATHAK10" target="_blank" rel="noopener" class="hover:text-cyanaccent transition">X / Twitter</a>
+          <span>•</span>
+          <a href="https://aviralpathak1.medium.com" target="_blank" rel="noopener" class="hover:text-cyanaccent transition">Medium</a>
+          <span>•</span>
+          <a href="https://aviralweb.vercel.app/" target="_blank" rel="noopener" class="hover:text-limeaccent transition">Portfolio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Books Section -->
+  <section id="books" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-limeaccent">Published Works</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-white sm:text-3xl">Books by Aviral Pathak</h2>
+      </div>
+      <p class="text-xs text-slate-400">Available in paperback & eBook via Notion Press</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <!-- Book 1 -->
+      <article class="glass-card flex flex-col overflow-hidden rounded-2xl transition duration-300">
+        <div class="flex h-64 items-center justify-center bg-pitch p-5">
+          <img src="https://d1n4jo9i5084wt.cloudfront.net/cover/1392153/large.webp"
+               onerror="this.onerror=null; this.src='large.webp';"
+               alt="Practical Life Skills for Students"
+               class="h-full w-auto rounded-md object-contain shadow-2xl ring-1 ring-white/10" />
+        </div>
+        <div class="flex flex-1 flex-col p-5">
+          <span class="mb-2 inline-block w-fit rounded bg-limeaccent/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-limeaccent">2024 · Self-Help</span>
+          <h3 class="text-lg font-bold text-white">Practical Life Skills for Students</h3>
+          <p class="mt-2 flex-1 text-xs leading-relaxed text-slate-300">
+            A real-world guide covering SMART goal setting, time management, communication, student budgeting, work ethic, resilience, and networking beyond the classroom.
+          </p>
+          <a href="https://notionpress.com/in/read/practical-life-skills-for-students" target="_blank" rel="noopener"
+             class="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-limeaccent px-4 py-2.5 text-xs font-bold text-black hover:brightness-110 transition">
+            Get on Notion Press ↗
+          </a>
+        </div>
+      </article>
+
+      <!-- Book 2 -->
+      <article class="glass-card flex flex-col overflow-hidden rounded-2xl transition duration-300">
+        <div class="flex h-64 items-center justify-center bg-pitch p-5">
+          <img src="book.png"
+               onerror="this.onerror=null; this.src='https://d1n4jo9i5084wt.cloudfront.net/cover/1374909/large.webp';"
+               alt="Why You Can't Pay Attention"
+               class="h-full w-auto rounded-md object-contain shadow-2xl ring-1 ring-white/10" />
+        </div>
+        <div class="flex flex-1 flex-col p-5">
+          <span class="mb-2 inline-block w-fit rounded bg-cyanaccent/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyanaccent">2022 · Focus & Mindset</span>
+          <h3 class="text-lg font-bold text-white">Why You Can't Pay Attention</h3>
+          <p class="mt-2 flex-1 text-xs leading-relaxed text-slate-300">
+            A crisp breakdown of why modern distractions, cheap dopamine, and multitasking hijack your brain—and practical systems to rebuild deep, unbroken focus.
+          </p>
+          <a href="https://notionpress.com/in/read/why-you-can-t-pay-attention" target="_blank" rel="noopener"
+             class="mt-5 inline-flex w-full items-center justify-center rounded-xl border border-cyanaccent bg-cyanaccent/10 px-4 py-2.5 text-xs font-bold text-cyanaccent hover:bg-cyanaccent hover:text-black transition">
+            Get on Notion Press ↗
+          </a>
+        </div>
+      </article>
+
+      <!-- Book 3 -->
+      <article class="glass-card flex flex-col overflow-hidden rounded-2xl transition duration-300">
+        <div class="flex h-64 items-center justify-center bg-pitch p-5">
+          <div class="flex h-full w-40 flex-col items-center justify-between rounded-md border border-slate-700 bg-gradient-to-br from-slate-900 to-black p-4 text-center shadow-2xl">
+            <span class="text-[9px] font-bold uppercase tracking-widest text-limeaccent">Aviral Pathak</span>
+            <span class="text-sm font-black leading-snug text-white">How to Speak with Confidence</span>
+            <span class="text-[9px] text-slate-400">Notion Press</span>
+          </div>
+        </div>
+        <div class="flex flex-1 flex-col p-5">
+          <span class="mb-2 inline-block w-fit rounded bg-purple-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-300">Communication</span>
+          <h3 class="text-lg font-bold text-white">How to Speak with Confidence</h3>
+          <p class="mt-2 flex-1 text-xs leading-relaxed text-slate-300">
+            Overcome the fear of being judged, structure your thoughts under pressure, master body language, and speak with clarity in interviews, presentations, and everyday life.
+          </p>
+          <a href="https://notionpress.com/author/aviral_pathak" target="_blank" rel="noopener"
+             class="mt-5 inline-flex w-full items-center justify-center rounded-xl border border-slate-600 bg-slate-800 px-4 py-2.5 text-xs font-bold text-white hover:border-limeaccent hover:text-limeaccent transition">
+            View on Notion Press ↗
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Mini-Content / Bite-Sized Highlights from Books -->
+  <section id="mini-content" class="border-y border-slate-800/70 bg-pitch/60 py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-cyanaccent">Mini-Content</p>
+          <h2 class="mt-1 text-2xl font-extrabold text-white sm:text-3xl">Bite-Sized Lessons from the Books</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="miniFilters">
+          <button onclick="filterMini('All')" class="mini-filter-btn rounded-full bg-limeaccent px-3 py-1 text-xs font-bold text-black">All</button>
+          <button onclick="filterMini('Life Skills')" class="mini-filter-btn rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-medium text-slate-300 hover:border-limeaccent">Life Skills</button>
+          <button onclick="filterMini('Attention')" class="mini-filter-btn rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-medium text-slate-300 hover:border-limeaccent">Attention</button>
+          <button onclick="filterMini('Confidence')" class="mini-filter-btn rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-medium text-slate-300 hover:border-limeaccent">Confidence</button>
+        </div>
+      </div>
+
+      <div id="miniGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </div>
+  </section>
+
+  <!-- Blogs Section -->
+  <section id="blogs" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-limeaccent">Writing & Essays</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-white sm:text-3xl">Latest Blogs</h2>
+      </div>
+      <button onclick="openBlogModal()"
+              class="rounded-xl bg-cyanaccent px-4 py-2 text-xs font-bold text-black hover:brightness-110 transition">
+        + Write New Blog Post
+      </button>
+    </div>
+
+    <div id="blogGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2"></div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="border-t border-slate-800/70 bg-pitch/60 py-14">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-12">
+      <div class="md:col-span-7">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyanaccent">About the Author</p>
+        <h2 class="mt-1 text-2xl font-extrabold text-white">Built through execution, not theory.</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300">
+          Aviral Pathak is an author, entrepreneur, public speaker, and podcaster based in Nagpur, India. Having started his first small business at 15, he turned early setbacks into a practical, no-fluff approach to self-discipline, focus, communication, and building ventures under Openbox.
+        </p>
+      </div>
+      <div class="flex flex-col justify-center gap-3 md:col-span-5">
+        <a href="https://aviralpathak1.medium.com" target="_blank" rel="noopener" class="glass-card flex items-center justify-between rounded-xl px-4 py-3 text-xs font-semibold text-white transition">
+          <span>Newsletter on Medium</span><span class="text-limeaccent">↗</span>
+        </a>
+        <a href="https://www.instagram.com/aviral_pathak_" target="_blank" rel="noopener" class="glass-card flex items-center justify-between rounded-xl px-4 py-3 text-xs font-semibold text-white transition">
+          <span>Daily Quote Reels (@aviral_pathak_)</span><span class="text-cyanaccent">↗</span>
+        </a>
+        <a href="mailto:aviralpathakwork@gmail.com" class="glass-card flex items-center justify-between rounded-xl px-4 py-3 text-xs font-semibold text-white transition">
+          <span>aviralpathakwork@gmail.com</span><span class="text-slate-400">✉</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+    © 2026 Aviral Pathak · Published with Openbox
+  </footer>
+
+  <!-- Blog Reader Modal -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-700 bg-obsidian p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="readerTag" class="rounded bg-limeaccent/10 px-2 py-0.5 text-[10px] font-bold uppercase text-limeaccent"></span>
+          <h3 id="readerTitle" class="mt-2 text-2xl font-extrabold text-white"></h3>
+          <p id="readerMeta" class="mt-1 text-xs text-slate-400"></p>
+        </div>
+        <button onclick="closeReader()" class="rounded-lg border border-slate-700 px-2.5 py-1 text-xs text-slate-300 hover:text-white">✕</button>
+      </div>
+      <div id="readerBody" class="mt-6 space-y-4 text-sm leading-relaxed text-slate-200"></div>
+    </div>
+  </div>
+
+  <!-- Publish New Blog Modal -->
+  <div id="publishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl border border-slate-700 bg-obsidian p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Publish New Blog Post</h3>
+        <button onclick="closeBlogModal()" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <div class="space-y-3">
+        <input id="postTitle" type="text" placeholder="Blog Title" class="w-full rounded-xl border border-slate-700 bg-pitch px-3.5 py-2 text-sm text-white focus:border-limeaccent focus:outline-none" />
+        <select id="postTag" class="w-full rounded-xl border border-slate-700 bg-pitch px-3.5 py-2 text-sm text-white focus:border-cyanaccent focus:outline-none">
+          <option value="Focus">Focus</option>
+          <option value="Life Skills">Life Skills</option>
+          <option value="Confidence">Confidence</option>
+          <option value="Execution">Execution</option>
+        </select>
+        <textarea id="postContent" rows="6" placeholder="Write your blog post here (blank lines create paragraphs)..." class="w-full rounded-xl border border-slate-700 bg-pitch px-3.5 py-2.5 text-sm text-white focus:border-limeaccent focus:outline-none"></textarea>
+        <p class="text-[11px] text-slate-400">Posts save immediately in your browser's local storage so you can draft and preview live.</p>
+        <button onclick="saveBlogPost()" class="w-full rounded-xl bg-limeaccent py-2.5 text-sm font-bold text-black hover:brightness-110 transition">
+          Publish Post
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MINI_CONTENT = [
+      { category: 'Attention', book: "Why You Can't Pay Attention", quote: "You don't have a time problem. You have an attention problem. Protect the two hours where your brain refuses to negotiate with distractions." },
+      { category: 'Life Skills', book: "Practical Life Skills for Students", quote: "Grades open a conversation, but practical life skills—budgeting, time blocking, and clear communication—decide how far you actually go." },
+      { category: 'Confidence', book: "How to Speak with Confidence", quote: "Confidence doesn't come from memorizing fancy words. It comes from keeping the small promises you make to yourself when nobody is watching." },
+      { category: 'Attention', book: "Why You Can't Pay Attention", quote: "Cheap dopamine kills your appetite for real progress. The first 10 minutes of deep work always feel boring—stay past minute 10." },
+      { category: 'Life Skills', book: "Practical Life Skills for Students", quote: "Track your weekly student budget with one formula: (Incomings − Outgoings) ÷ Number of Weeks. Clarity beats stress every time." },
+      { category: 'Confidence', book: "How to Speak with Confidence", quote: "Stop trying to sound smart in the room. Ask the one clear question everyone else is too afraid to ask." }
+    ];
+
+    const DEFAULT_BLOGS = [
+      {
+        id: 1,
+        tag: 'Focus',
+        date: 'Dec 25, 2026',
+        readTime: '3 min read',
+        title: 'Why Cheap Dopamine Is Quietly Stealing Your Best Years',
+        excerpt: 'Endless scrolling feels like rest, yet leaves your brain more exhausted than before. Here is how to reset your attention span in 7 days.',
+        content: "Modern apps aren't built to save your time—they are built to capture your attention.\n\nEvery time you unlock your phone at the first sign of boredom, you train your brain to expect a reward every 15 seconds. Then, when you sit down to read a textbook, build a project, or learn a skill, the first 10 minutes feel unfairly difficult.\n\nThe fix isn't deleting every app forever. It's adding friction: keep your phone in another room for your first 90 minutes of work, turn off non-human notifications, and allow yourself to feel bored again. Boredom is the doorway to original thinking."
+      },
+      {
+        id: 2,
+        tag: 'Life Skills',
+        date: 'Dec 20, 2026',
+        readTime: '4 min read',
+        title: 'The Student Skills Nobody Tests You On (But Life Rewards)',
+        excerpt: 'From budgeting your weekly allowance to writing a clear email, these four habits compound faster than memorizing exam notes.',
+        content: "College gives you a syllabus for exams, then drops you into a world where no one hands you a rubric.\n\nThe students who pull ahead early usually master four unglamorous skills: SMART goal setting, weekly budgeting, active listening, and bouncing back from setbacks without stalling.\n\nStart small. Plan tomorrow's top one task before closing your laptop tonight, track where every rupee goes this week, and ask one sharp question in your next class."
+      }
+    ];
+
+    const STORAGE_KEY = 'aviral_author_blogs_v1';
+    let blogs = [];
+
+    function loadBlogs() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try { blogs = JSON.parse(saved); } catch { blogs = [...DEFAULT_BLOGS]; }
+      } else {
+        blogs = [...DEFAULT_BLOGS];
+      }
+    }
+
+    function filterMini(category) {
+      document.querySelectorAll('.mini-filter-btn').forEach(btn => {
+        const isActive = btn.textContent.trim() === category;
+        btn.className = isActive
+          ? 'mini-filter-btn rounded-full bg-limeaccent px-3 py-1 text-xs font-bold text-black'
+          : 'mini-filter-btn rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-medium text-slate-300 hover:border-limeaccent';
+      });
+
+      const grid = document.getElementById('miniGrid');
+      const items = category === 'All' ? MINI_CONTENT : MINI_CONTENT.filter(x => x.category === category);
+      grid.innerHTML = items.map(item => `
+        <div class="glass-card flex flex-col justify-between rounded-2xl p-5 transition">
+          <p class="text-sm leading-relaxed text-slate-100">"${item.quote}"</p>
+          <div class="mt-4 flex items-center justify-between border-t border-slate-800 pt-3 text-[11px]">
+            <span class="font-semibold text-limeaccent">${item.category}</span>
+            <span class="text-slate-400">${item.book}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBlogs() {
+      const grid = document.getElementById('blogGrid');
+      grid.innerHTML = blogs.map(b => `
+        <article onclick="openReader(${b.id})" class="glass-card cursor-pointer rounded-2xl p-6 transition">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="rounded bg-cyanaccent/10 px-2 py-0.5 font-bold uppercase text-cyanaccent">${escapeHtml(b.tag)}</span>
+            <span class="text-slate-400">${escapeHtml(b.date)} · ${escapeHtml(b.readTime)}</span>
+          </div>
+          <h3 class="mt-3 text-xl font-bold text-white">${escapeHtml(b.title)}</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">${escapeHtml(b.excerpt)}</p>
+          <span class="mt-4 inline-block text-xs font-semibold text-limeaccent">Read article →</span>
+        </article>
+      `).join('');
+    }
+
+    function openReader(id) {
+      const b = blogs.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('readerTag').textContent = b.tag;
+      document.getElementById('readerTitle').textContent = b.title;
+      document.getElementById('readerMeta').textContent = `${b.date} · ${b.readTime} · By Aviral Pathak`;
+      document.getElementById('readerBody').innerHTML = b.content.split(/\n\n+/).map(p => `<p>${escapeHtml(p)}</p>`).join('');
+      const modal = document.getElementById('readerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReader() {
+      const modal = document.getElementById('readerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openBlogModal() {
+      const modal = document.getElementById('publishModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBlogModal() {
+      const modal = document.getElementById('publishModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveBlogPost() {
+      const title = document.getElementById('postTitle').value.trim();
+      const tag = document.getElementById('postTag').value;
+      const content = document.getElementById('postContent').value.trim();
+      if (!title || !content) return;
+
+      const words = content.split(/\s+/).length;
+      const readTime = `${Math.max(1, Math.ceil(words / 200))} min read`;
+      const excerpt = content.length > 140 ? content.slice(0, 140) + '...' : content;
+      const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+      blogs.unshift({ id: Date.now(), tag, date, readTime, title, excerpt, content });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(blogs));
+      document.getElementById('postTitle').value = '';
+      document.getElementById('postContent').value = '';
+      closeBlogModal();
+      renderBlogs();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    loadBlogs();
+    filterMini('All');
+    renderBlogs();
+  </script>
+</body>
+</html>
